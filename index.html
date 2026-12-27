@@ -22,19 +22,27 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding-bottom: 80px;
+    padding-bottom: 90px;
   }
   header {
-    background: linear-gradient(135deg, var(--primary), #0d7a8c);
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
     color: white;
-    padding: 2.5rem 1.2rem 1.5rem;
+    padding: 3rem 1.2rem 2rem;
     text-align: center;
     position: sticky;
     top: 0;
     z-index: 100;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
   }
-  header h1 { font-size: 1.6rem; font-weight: 700; }
-  header p { opacity: 0.9; font-size: 0.95rem; margin-top: 0.3rem; }
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.4));
+    z-index: -1;
+  }
+  header h1 { font-size: 1.7rem; font-weight: 700; position: relative; }
+  header p { opacity: 0.95; font-size: 1rem; margin-top: 0.4rem; position: relative; }
   .section { padding: 1.2rem; }
   .card {
     background: var(--card);
@@ -70,18 +78,26 @@
     background: white;
     display: flex;
     justify-content: space-around;
-    padding: 0.6rem 0 0.8rem;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    padding: 0.5rem 0 0.9rem;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.12);
     z-index: 200;
   }
   .nav button {
     background: none;
     border: none;
-    font-size: 0.72rem;
+    font-size: 1.4rem;
     color: var(--muted);
-    padding: 0.3rem 0.4rem;
+    padding: 0.4rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
   }
-  .nav button.active { color: var(--primary); font-weight: 700; }
+  .nav button span {
+    font-size: 0.65rem;
+    font-weight: 500;
+  }
+  .nav button.active { color: var(--primary); }
   .tab { display: none; }
   .tab.active { display: block; }
   .badge { background: #e8f4f6; color: var(--primary); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; }
@@ -98,12 +114,12 @@
 </header>
 
 <nav class="nav">
-  <button class="active" onclick="showTab('home')">Home</button>
-  <button onclick="showTab('itinerary')">Itinerary</button>
-  <button onclick="showTab('checklist')">To-Do</button>
-  <button onclick="showTab('info')">Info</button>
-  <button onclick="showTab('links')">Links</button>
-  <button onclick="showTab('faq')">FAQ</button>
+  <button class="active" onclick="showTab('home')">🏠<span>Home</span></button>
+  <button onclick="showTab('itinerary')">📅<span>Itinerary</span></button>
+  <button onclick="showTab('checklist')">✅<span>To-Do</span></button>
+  <button onclick="showTab('info')">ℹ️<span>Info</span></button>
+  <button onclick="showTab('links')">🔗<span>Links</span></button>
+  <button onclick="showTab('faq')">❓<span>FAQ</span></button>
 </nav>
 
 <div id="home" class="tab active">
@@ -115,6 +131,13 @@
     </div>
 
     <div class="card">
+      <h2>Dates</h2>
+      <p><strong>Main group:</strong> Arrive March 27, 2027 → Depart April 3, 2027</p>
+      <p style="margin-top:0.4rem;">Flights still TBD. Andrew’s dates still TBD.</p>
+      <p style="margin-top:0.4rem;"><strong>Airport:</strong> Most likely RSW (Fort Myers) → Uber to ferry terminal.</p>
+    </div>
+
+    <div class="card">
       <h2>Who’s Going</h2>
       <div class="people">
         <div class="person">Ava Webber</div>
@@ -123,17 +146,10 @@
         <div class="person">Suzanne Fickle</div>
         <div class="person">Emma Rossberger</div>
         <div class="person">Reid Rossberger</div>
-        <div class="person">Freddie Rossberger (Infant)</div>
+        <div class="person">Freddie Rossberger</div>
         <div class="person">Renae Fickle</div>
-        <div class="person">Andrew Athenson (dates TBD)</div>
+        <div class="person">Andrew Athenson</div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>Dates</h2>
-      <p><strong>Main group:</strong> Arrive March 27, 2027 → Depart April 3, 2027</p>
-      <p style="margin-top:0.4rem;">Flights still TBD. Andrew’s dates still TBD.</p>
-      <p style="margin-top:0.4rem;"><strong>Airport:</strong> Most likely RSW (Fort Myers) → Uber to ferry terminal.</p>
     </div>
 
     <div class="card">
@@ -269,35 +285,14 @@
       5576 Doug Taylor Circle, St. James City, FL 33956</p>
       <p style="margin-top:0.6rem;">Arrive at least 30 minutes early. ~30-minute scenic ride across Pine Island Sound (dolphins often spotted).</p>
       <p style="margin-top:0.4rem;"><strong>Transport:</strong> Uber from RSW airport to this address.</p>
-      <a class="btn" href="https://maps.app.goo.gl/GNyW6KUsKa7dx3mj7" target="_blank">Open in Maps</a>
-      <a class="btn" href="https://northcaptiva.com/book-your-ferry/" target="_blank">Book / Schedule</a>
     </div>
-
-    <div class="card">
-      <h2>Island Club Membership</h2>
-      <p>Temporary membership needed for restaurant dinners and ferry access. Weekly Resort Pass options available (~$150/adult for up to 7 days; kids discounted).</p>
-      <a class="btn" href="https://northcaptiva.com/memberships/#club" target="_blank">Membership Details</a>
-    </div>
-
     <div class="card">
       <h2>Golf Carts</h2>
-      <p>Need to rent <strong>2 golf carts</strong> for the group. Confirm availability and pricing with the Airbnb host or Island Club.</p>
+      <p>Plan to rent <strong>2 golf carts</strong>. Confirm with the Airbnb host whether any are included or if you need to arrange separately.</p>
     </div>
-
-    <div class="card">
-      <h2>Groceries</h2>
-      <p>No full grocery store on the island (small market at Mango’s only). Best to pre-order for delivery to the ferry or use a local shopper service.</p>
-      <ul>
-        <li>Fresh Pick Grocery – Debbie Winstead: (239) 822-7078</li>
-        <li>A Good Grocery – Antoine: (239) 207-6048</li>
-        <li>Or Instacart/Shipt to the ferry terminal (ask for boat-packed)</li>
-      </ul>
-    </div>
-
     <div class="card">
       <h2>Fishing</h2>
-      <p>Planning a <strong>half-day ocean (offshore) trip for 3–4 people</strong>. Date TBD.</p>
-      <p style="margin-top:0.5rem;">Local options include Boats & Fun on the island and various captains. Book early in season. Excellent fishing around Redfish Pass and offshore.</p>
+      <p>Half-day ocean trip for 3–4 people. Date and exact details still TBD.</p>
     </div>
   </div>
 </div>
@@ -306,12 +301,10 @@
   <div class="section">
     <div class="card">
       <h2>Helpful Links</h2>
-      <a class="btn" href="https://www.airbnb.com/rooms/40158893" target="_blank">Airbnb Listing</a><br>
-      <a class="btn" href="https://northcaptiva.com/book-your-ferry/" target="_blank">Ferry Booking</a><br>
-      <a class="btn" href="https://northcaptiva.com/memberships/#club" target="_blank">Island Club Membership</a><br>
-      <a class="btn" href="https://northcaptiva.com/faq/" target="_blank">Official Island FAQ</a><br>
-      <a class="btn" href="https://maps.app.goo.gl/GNyW6KUsKa7dx3mj7" target="_blank">Ferry Terminal Maps</a><br>
-      <a class="btn" href="https://www.weather.gov/mfl/" target="_blank">Local Weather</a>
+      <a class="btn" href="https://www.airbnb.com/rooms/40158893" target="_blank">Airbnb Listing</a>
+      <a class="btn" href="https://northcaptiva.com/book-your-ferry/" target="_blank">Ferry Schedule & Booking</a>
+      <a class="btn" href="https://northcaptiva.com/memberships/#club" target="_blank">Island Club Membership</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=5576+Doug+Taylor+Circle+St+James+City+FL" target="_blank">Ferry Terminal Map</a>
     </div>
   </div>
 </div>
@@ -319,27 +312,21 @@
 <div id="faq" class="tab">
   <div class="section">
     <div class="card">
-      <h2>FAQs</h2>
-      <h3>Can we drive a car onto the island?</h3>
-      <p>No. North Captiva is completely car-free. Everyone gets around by golf cart, bike, or walking.</p>
-
-      <h3>What about groceries?</h3>
-      <p>Stock up before the ferry or use a delivery service that brings items to the mainland terminal. There’s a small market on the island for basics.</p>
-
-      <h3>Is the Island Club membership required?</h3>
-      <p>Yes for this group — it’s needed for ferry rides and restaurant dinners.</p>
-
-      <h3>What should we pack for the ferry?</h3>
-      <p>Typically one suitcase + one personal item + one grocery bin per person (check exact limits when booking). Coolers work well for perishables.</p>
-
-      <h3>Medical / emergencies?</h3>
-      <p>Limited on-island care. Serious issues may require boat or helicopter evacuation. Travel insurance with medical evacuation is smart, especially with an infant.</p>
+      <h2>FAQ</h2>
+      <h3>How do we get to the island?</h3>
+      <p>Ferry only. Fly into RSW, Uber to the mainland ferry terminal, then ferry across.</p>
+      <h3>Are cars allowed?</h3>
+      <p>No. Golf carts, bikes, and walking only.</p>
+      <h3>What’s the weather like in late March?</h3>
+      <p>Usually warm and pleasant (highs in the 70s–low 80s). Pack for beach days and cooler evenings.</p>
+      <h3>Anything else we should know?</h3>
+      <p>Island Club temporary membership is needed for certain dinners and the ferry. Groceries can be ordered to the ferry departure point. More details will be added as we lock things in.</p>
     </div>
   </div>
 </div>
 
 <footer>
-  North Captiva Family Trip 2027 • Last updated December 2026
+  North Captiva Family Trip 2027
 </footer>
 
 <script>
