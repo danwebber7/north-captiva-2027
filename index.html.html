@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a5c6b">
+<title>North Captiva 2027 – Family Trip</title>
+<style>
+  :root {
+    --primary: #0a5c6b;
+    --accent: #f4a261;
+    --bg: #f8f4ef;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #5a6a7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 80px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #0d7a8c);
+    color: white;
+    padding: 2.5rem 1.2rem 1.5rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { font-size: 1.6rem; font-weight: 700; }
+  header p { opacity: 0.9; font-size: 0.95rem; margin-top: 0.3rem; }
+  .section { padding: 1.2rem; }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  h2 { color: var(--primary); font-size: 1.25rem; margin-bottom: 0.8rem; }
+  h3 { font-size: 1.05rem; margin: 0.8rem 0 0.4rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  a:active { opacity: 0.7; }
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white !important;
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 0.3rem 0.3rem 0.3rem 0;
+    text-align: center;
+  }
+  .btn-accent { background: var(--accent); color: #2c3e50 !important; }
+  .checklist li { list-style: none; padding-left: 0; }
+  .checklist input[type=checkbox] { margin-right: 0.6rem; transform: scale(1.2); }
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.6rem 0 0.8rem;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 200;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding: 0.3rem 0.4rem;
+  }
+  .nav button.active { color: var(--primary); font-weight: 700; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .badge { background: #e8f4f6; color: var(--primary); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; }
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .person { background: #f0f7f8; padding: 0.6rem; border-radius: 10px; font-size: 0.9rem; }
+  .day { border-left: 4px solid var(--accent); padding-left: 0.8rem; margin-bottom: 1rem; }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>North Captiva Island</h1>
+  <p>Family Trip • March 27 – April 3, 2027</p>
+</header>
+
+<nav class="nav">
+  <button class="active" onclick="showTab('home')">Home</button>
+  <button onclick="showTab('itinerary')">Itinerary</button>
+  <button onclick="showTab('checklist')">To-Do</button>
+  <button onclick="showTab('info')">Info</button>
+  <button onclick="showTab('links')">Links</button>
+  <button onclick="showTab('faq')">FAQ</button>
+</nav>
+
+<div id="home" class="tab active">
+  <div class="section">
+    <div class="card">
+      <h2>Welcome, Family!</h2>
+      <p>We’re heading to <strong>North Captiva Island</strong> (car-free barrier island off the Florida Gulf Coast). Access is by ferry only — golf carts, bikes, and feet once we’re there. Beautiful beaches, great shelling, and island time.</p>
+      <p style="margin-top:0.6rem;"><span class="badge">8 adults + 1 infant</span></p>
+    </div>
+
+    <div class="card">
+      <h2>Who’s Going</h2>
+      <div class="people">
+        <div class="person">Ava Webber</div>
+        <div class="person">Dan Webber</div>
+        <div class="person">John Fickle</div>
+        <div class="person">Suzanne Fickle</div>
+        <div class="person">Emma Rossberger</div>
+        <div class="person">Reid Rossberger</div>
+        <div class="person">Freddie Rossberger (Infant)</div>
+        <div class="person">Renae Fickle</div>
+        <div class="person">Andrew Athenson (dates TBD)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Dates</h2>
+      <p><strong>Main group:</strong> Arrive March 27, 2027 → Depart April 3, 2027</p>
+      <p style="margin-top:0.4rem;">Flights still TBD. Andrew’s dates still TBD.</p>
+      <p style="margin-top:0.4rem;"><strong>Airport:</strong> Most likely RSW (Fort Myers) → Uber to ferry terminal.</p>
+    </div>
+
+    <div class="card">
+      <h2>Airbnb</h2>
+      <a class="btn" href="https://www.airbnb.com/rooms/40158893" target="_blank">View Airbnb Listing</a>
+      <p style="margin-top:0.8rem; font-size:0.9rem; color:var(--muted);">Need to rent 2 golf carts (confirm with host).</p>
+    </div>
+  </div>
+</div>
+
+<div id="itinerary" class="tab">
+  <div class="section">
+    <div class="card">
+      <h2>Skeleton Itinerary</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1rem;">Flexible plan. 4 couples each cook dinner one night. Plan to try all island restaurants. Fishing day: half-day ocean, 3–4 people (date TBD).</p>
+
+      <div class="day">
+        <h3>Sat, March 27 – Arrival Day</h3>
+        <ul>
+          <li>Flights into RSW → Uber to ferry terminal (5576 Doug Taylor Circle)</li>
+          <li>Ferry to North Captiva</li>
+          <li>Settle into Airbnb</li>
+          <li>Easy dinner (casual restaurant or simple at house)</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Sun, March 28</h3>
+        <ul>
+          <li>Beach morning / explore island by golf cart</li>
+          <li>Lunch at one of the restaurants</li>
+          <li><strong>Dinner at house:</strong> Ava & Dan cooking</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Mon, March 29</h3>
+        <ul>
+          <li>Possible fishing day (half-day ocean, 3–4 people) or beach/shelling</li>
+          <li>Afternoon free</li>
+          <li><strong>Dinner at house:</strong> Reid & Emma cooking</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Tue, March 30</h3>
+        <ul>
+          <li>Beach or pool time</li>
+          <li>Try another restaurant for lunch</li>
+          <li><strong>Dinner at house:</strong> Renae & Andrew cooking</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Wed, March 31</h3>
+        <ul>
+          <li>Shelling / beach day</li>
+          <li>Free afternoon</li>
+          <li><strong>Dinner at house:</strong> John & Suzanne cooking</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Thu, April 1</h3>
+        <ul>
+          <li>Relax or explore (golf cart rides, beaches)</li>
+          <li>Dinner at restaurant (try the remaining ones)</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Fri, April 2 – Last Full Day</h3>
+        <ul>
+          <li>Beach morning</li>
+          <li>Final restaurant dinner or casual at house</li>
+          <li>Pack for departure</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Sat, April 3 – Departure</h3>
+        <ul>
+          <li>Morning ferry off the island</li>
+          <li>Uber to RSW</li>
+          <li>Flights home</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Island Restaurants (plan to try them all)</h3>
+      <ul>
+        <li>Mango’s (casual, poolside)</li>
+        <li>Anchors Landing</li>
+        <li>Over The Waterfront (OTW)</li>
+        <li>Mainstay / Barnacles</li>
+        <li>Coconuts Tiki Bar</li>
+        <li>Others as available</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="checklist" class="tab">
+  <div class="section">
+    <div class="card">
+      <h2>Pre-Trip Checklist</h2>
+      <ul class="checklist">
+        <li><input type="checkbox"> Book ferry to the island (March 27)</li>
+        <li><input type="checkbox"> Book ferry off the island (April 3)</li>
+        <li><input type="checkbox"> Purchase temporary Island Club membership (needed for dinners + ferry)</li>
+        <li><input type="checkbox"> Order groceries to the ferry departure point</li>
+        <li><input type="checkbox"> Book a fishing day (half-day ocean, 3–4 people)</li>
+        <li><input type="checkbox"> Rent 2 golf carts</li>
+        <li><input type="checkbox"> Confirm flight details for everyone</li>
+        <li><input type="checkbox"> Arrange Uber from RSW to ferry terminal</li>
+        <li><input type="checkbox"> Confirm Airbnb details & golf cart needs with host</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Quick Actions</h2>
+      <a class="btn" href="https://northcaptiva.com/book-your-ferry/" target="_blank">Book Ferry</a>
+      <a class="btn btn-accent" href="https://northcaptiva.com/memberships/#club" target="_blank">Island Club Membership</a>
+    </div>
+  </div>
+</div>
+
+<div id="info" class="tab">
+  <div class="section">
+    <div class="card">
+      <h2>Ferry Info</h2>
+      <p><strong>Mainland departure:</strong><br>
+      5576 Doug Taylor Circle, St. James City, FL 33956</p>
+      <p style="margin-top:0.6rem;">Arrive at least 30 minutes early. ~30-minute scenic ride across Pine Island Sound (dolphins often spotted).</p>
+      <p style="margin-top:0.4rem;"><strong>Transport:</strong> Uber from RSW airport to this address.</p>
+      <a class="btn" href="https://maps.app.goo.gl/GNyW6KUsKa7dx3mj7" target="_blank">Open in Maps</a>
+      <a class="btn" href="https://northcaptiva.com/book-your-ferry/" target="_blank">Book / Schedule</a>
+    </div>
+
+    <div class="card">
+      <h2>Island Club Membership</h2>
+      <p>Temporary membership needed for restaurant dinners and ferry access. Weekly Resort Pass options available (~$150/adult for up to 7 days; kids discounted).</p>
+      <a class="btn" href="https://northcaptiva.com/memberships/#club" target="_blank">Membership Details</a>
+    </div>
+
+    <div class="card">
+      <h2>Golf Carts</h2>
+      <p>Need to rent <strong>2 golf carts</strong> for the group. Confirm availability and pricing with the Airbnb host or Island Club.</p>
+    </div>
+
+    <div class="card">
+      <h2>Groceries</h2>
+      <p>No full grocery store on the island (small market at Mango’s only). Best to pre-order for delivery to the ferry or use a local shopper service.</p>
+      <ul>
+        <li>Fresh Pick Grocery – Debbie Winstead: (239) 822-7078</li>
+        <li>A Good Grocery – Antoine: (239) 207-6048</li>
+        <li>Or Instacart/Shipt to the ferry terminal (ask for boat-packed)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Fishing</h2>
+      <p>Planning a <strong>half-day ocean (offshore) trip for 3–4 people</strong>. Date TBD.</p>
+      <p style="margin-top:0.5rem;">Local options include Boats & Fun on the island and various captains. Book early in season. Excellent fishing around Redfish Pass and offshore.</p>
+    </div>
+  </div>
+</div>
+
+<div id="links" class="tab">
+  <div class="section">
+    <div class="card">
+      <h2>Helpful Links</h2>
+      <a class="btn" href="https://www.airbnb.com/rooms/40158893" target="_blank">Airbnb Listing</a><br>
+      <a class="btn" href="https://northcaptiva.com/book-your-ferry/" target="_blank">Ferry Booking</a><br>
+      <a class="btn" href="https://northcaptiva.com/memberships/#club" target="_blank">Island Club Membership</a><br>
+      <a class="btn" href="https://northcaptiva.com/faq/" target="_blank">Official Island FAQ</a><br>
+      <a class="btn" href="https://maps.app.goo.gl/GNyW6KUsKa7dx3mj7" target="_blank">Ferry Terminal Maps</a><br>
+      <a class="btn" href="https://www.weather.gov/mfl/" target="_blank">Local Weather</a>
+    </div>
+  </div>
+</div>
+
+<div id="faq" class="tab">
+  <div class="section">
+    <div class="card">
+      <h2>FAQs</h2>
+      <h3>Can we drive a car onto the island?</h3>
+      <p>No. North Captiva is completely car-free. Everyone gets around by golf cart, bike, or walking.</p>
+
+      <h3>What about groceries?</h3>
+      <p>Stock up before the ferry or use a delivery service that brings items to the mainland terminal. There’s a small market on the island for basics.</p>
+
+      <h3>Is the Island Club membership required?</h3>
+      <p>Yes for this group — it’s needed for ferry rides and restaurant dinners.</p>
+
+      <h3>What should we pack for the ferry?</h3>
+      <p>Typically one suitcase + one personal item + one grocery bin per person (check exact limits when booking). Coolers work well for perishables.</p>
+
+      <h3>Medical / emergencies?</h3>
+      <p>Limited on-island care. Serious issues may require boat or helicopter evacuation. Travel insurance with medical evacuation is smart, especially with an infant.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  North Captiva Family Trip 2027 • Last updated December 2026
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
